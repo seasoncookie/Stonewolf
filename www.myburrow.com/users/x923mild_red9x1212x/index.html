@@ -60,7 +60,7 @@ p { font-family: "SegoeUI", sans-serif;  font-optical-sizing: auto; font-style: 
 .table-text {width: 70%; background: rgba(0,0,0,0.5) ; margin: 0 2 2; padding: 2}
 
 .f-text {
-  background-color: eef0f4; height:100%; padding: 5px; margin-top: 0px; margin-left:3px; color: 1d1429; font-size: 0.3em;
+  background-color: transparent; height:100%; padding: 5px; margin-top: 0px; margin-left:3px; color: 1d1429; font-size: 0.3em;
 }
 
 .f-text:hover {
@@ -72,8 +72,19 @@ p { font-family: "SegoeUI", sans-serif;  font-optical-sizing: auto; font-style: 
 
 
 <header>
-  <div style="width:100%; height: 33px; border-top: 2px solid #b7dbff; border-bottom: 2px solid #213f82; border-radius: 14px 14px 0px 0px; background-image: linear-gradient(to bottom, #7fb9ef, #5babff, #3976c7, #1b49a7);"> 
-    <p style="color: ebf7ff ;text-shadow: 1px 1px black; text-align: left; padding-left: 20px; margin-top: 7px; font-size: 0.4em; "> www.myburrow.com/x923mild_red9x1212x - IM network</p>
+  <div style="width:100%; height: 33px; display: flex; border-top: 2px solid #b7dbff; border-bottom: 2px solid #213f82; border-radius: 14px 14px 0px 0px; background-image: linear-gradient(to bottom, #7fb9ef, #5babff, #3976c7, #1b49a7);"> 
+     <p style="color: ebf7ff ;text-shadow: 1px 1px black; text-align: left; padding-left: 20px; margin-top: 7px; font-size: 0.4em; "> www.myburrow.com/x923mild_red9x1212x - IM network</p>
+     <div style="display: flex; margin-left: auto"> 
+<button type="button "onclick="exitFullscreen()" style="border: none; background: transparent; cursor: pointer;">
+     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/enhance-Buttons.png?raw=true" width="27" height="27" style="margin-top:2;">
+</button>
+<button type="button "onclick="requestFullscreen()" style="border: none; background: transparent; cursor: pointer;">
+     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/window-Buttons.png?raw=true" width="27" height="27" style="margin-left:-12; margin-top:2;">
+</button>
+<button type="button "onclick="window.close()" style="border: none; background: transparent; cursor: pointer;">
+     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/exit-Buttons.png?raw=true" width="27" height="27" style="margin-left:-12; margin-top:2;">
+</button>
+     </div>
   </div>
   <div style="width:100%; height: 23px; background-color: eef0f4; border: 1px solid #9e9ea9; border-bottom: 1px solid #e5e5e8; display: flex;"> 
      <p class="f-text"> File </p> <p class="f-text"> Edit</p> <p class="f-text"> View</p> <p class="f-text"> Go </p> <p class="f-text"> Options </p> 
@@ -84,18 +95,32 @@ p { font-family: "SegoeUI", sans-serif;  font-optical-sizing: auto; font-style: 
      <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-left.png?raw=true" width="34" height="34" style="margin-right:-3;margin-left:-6; margin-top:-2" 
 onmouseover="this.src='https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-left-sad.png?raw=true'" onmouseout="this.src='https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-left.png?raw=true'"> 
      </button>
-     <p style="color:black;font-size: 0.3em;"> Back </p>
+     <p style="color:#1d1429;font-size: 0.3em;"> Back </p>
 <button type="button "onclick="history.forward()" style="border: none; background: transparent; cursor: pointer;">
      <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-right.png?raw=true" width="34" height="34" style="margin-left:3; margin-top:-2"
      onmouseover="this.src='https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-right-sat.png?raw=true'"
      onmouseout="this.src='https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-right.png?raw=true'">
 </button>
-
-     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/refresh_button.png?raw=true" width="29" height="28" style="margin-top:2;margin-left:5;">
-     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/leave_button.png?raw=true" width="31" height="31" style="margin-left:10;">
-     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/house_button-1.png?raw=true" width="29" height="29" style="margin-left:10;margin-top:1;">
+<button type="button "onclick="window.location.reload();" style="border: none; background: transparent; cursor: pointer;">
+     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/refresh_button.png?raw=true" width="29" height="28" style="margin-top:-2;margin-left:-2;">
+</button>
+     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/leave_button.png?raw=true" width="31" height="31" style="margin-left:5;">
+<img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/bookmark-Buttons.png?raw=true" width="33" height="33" style="margin-left:8;margin-top:0;">
+     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/house_button-1.png?raw=true" width="28" height="28" style="margin-left:7;margin-top:1;">
+     <input type="text" value="https://www.myburrow.com/users/x923mild_red9x1212x/" style="height: 29px; width: 607px; margin-top:3px; margin-left:11px; border-radius:0; border: 1px solid #9e9ea9;">
+     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/dropdown-Buttons.png?raw=true" width="23" height="31" style="margin-left:-4px;margin-top:2;">
+     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/go-Buttons.png?raw=true" width="50" height="31" style="margin-left:5;margin-top:1;">
+<input type="text" placeholder="Hootle" style="height: 29px; width: 250px; margin-top:3px; margin-left:5px; border-radius:0; border: 1px solid #9e9ea9;">
   </div>
-  <div style="width:100%; height: 25px; background-color: e1e4ec; border: 1px solid #9e9ea9;"> </div>
+
+  <div style="width:100%; height: 25px; background-color: e1e4ec; border: 1px solid #9e9ea9; display: flex;">
+     <p class="f-text" href="https://seasoncookie.wixsite.com/a-tales-hollow"> 
+     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/house_button.png?raw=true" width="18" height="18" style="margin:-4 2 -4 -4;"> 
+     Home Page</p>
+     <p class="f-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/all-characters"> All Characters</p>
+     <p class="f-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/biliotecha"> The Library (bookplace)</p>
+     <p class="f-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/the-creator"> Loser's site</p>
+  </div>
   <h2>myburrow.x923mild_red9x1212x
 </h2>
 </header>
