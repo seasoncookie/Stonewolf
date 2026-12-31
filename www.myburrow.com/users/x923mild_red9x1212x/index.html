@@ -1,155 +1,140 @@
-<style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x923mild_red9x1212x - MyBurrow.com - IM network</title>
+<link rel="icon" type="image/x-icon" href="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/myburrowlogo-small-red.png?raw=true">
 <link rel="stylesheet" href="style.css">
-
+<style>
 @font-face { font-family: SegoeUI; src: url('https://github.com/microsoft/reactxp/blob/master/samples/TodoList/src/resources/fonts/SegoeUI-Regular.ttf'); }
-
-
-
 @font-face {
   font-family: 'ArialMT';
-  src: url('https://cdn.jsdelivr.net/gh/seasoncookie/Stonewolf@main/Images/Mildred/Arial%20Rounded%20MT%20Bold%20Regular.ttf') format('truetype'), url('https://cdn.jsdelivr.net/gh/seasoncookie/Stonewolf@main/Images/Mildred/Arial%20Rounded%20MT%20Bold%20Regular.woff') format('woff'), url('https://cdn.jsdelivr.net/gh/seasoncookie/Stonewolf@main/Images/Mildred/Arial%20Rounded%20MT%20Bold%20Regular.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/seasoncookie/Stonewolf@main/Images/Mildred/Arial%20Rounded%20MT%20Bold%20Regular.ttf') format('truetype'),
+       url('https://cdn.jsdelivr.net/gh/seasoncookie/Stonewolf@main/Images/Mildred/Arial%20Rounded%20MT%20Bold%20Regular.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/seasoncookie/Stonewolf@main/Images/Mildred/Arial%20Rounded%20MT%20Bold%20Regular.woff2') format('woff2');
 }
 
+* { box-sizing: border-box; scrollbar-face-color: #ff00ff; scrollbar-highlight-color: #fff; scrollbar-3dlight-color: #5c245c; scrollbar-shadow-color: #1c001c; scrollbar-darkshadow-color: #000; scrollbar-arrow-color: #ff00f7; scrollbar-track-color: #240024; }
 
-input[type="range"] { flex: 1; accent-color: #797c83; cursor: pointer; }
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; border: 2px solid #b7dbff; border-radius: 14px 14px 0 0; background: #000; }
 
-body, textarea, * {  scrollbar-face-color: #ff00ff; scrollbar-highlight-color: #ffffff; scrollbar-3dlight-color: #5c245c; scrollbar-shadow-color: #1c001c; scrollbar-darkshadow-color: #000000; scrollbar-arrow-color: #ff00f7; scrollbar-track-color: #240024;}
+p { font-family: "SegoeUI", Arial, sans-serif; color: #fff; word-wrap: break-word; font-size: 14px; margin: 0; line-height: 1.4; }
 
-* { box-sizing: border-box; } 
+/* BROWSER BAR */
+.browser-top { flex-shrink: 0; background: linear-gradient(90deg, #e1e4ec, #d9deca); }
+.browser-hotbar { width: 100%; height: 33px; display: flex; align-items: center; padding: 0 6px 0 14px; border-radius: 12px 12px 0 0; border-bottom: 2px solid #213f82; background-image: linear-gradient(to bottom, #7fb9ef, #5babff, #3976c7, #1b49a7); }
+.browser-hotbar-text { color: #deecf6; padding-left: 8px; font-size: 0.9em; font-weight: 600; text-shadow: 1px 0 3px #00183e; }
+.window-controls { display: flex; margin-left: auto; gap: 2px; }
+.browser-div { width: 100%; display: flex; align-items: center; padding: 2px 6px; gap: 4px; border: 1px solid #9e9ea9; border-top: 1px solid rgba(255,255,255,0.25); }
 
-body {  font-family: Arial, Helvetica, sans-serif; margin: 0; overflow: hidden; border-top: 2px solid #b7dbff; border-left: 2px solid #b7dbff; border-right: 2px solid #b7dbff;   border-bottom: 2px solid #b7dbff; border-radius: 14px 14px 0px 0px;}
-
-
-
-.nav-div {  list-style-type: none;  padding: 0; float: left;  width: 45%; height: auto;  background: transparent;  padding: 20 20 20 clamp(2em, 5vw + 1em, 5vw) ;}
-
-.nav-article { max-width: calc(40vw + 22vh); margin-right: auto; float: left;  padding: 20px;  width: 43%; background-color: transparent;  height: auto;}
-
-
-
-/* ------------------------- */
-/* IM NETWORK - BROWSER BAR */
-
-.browser-hotbar { width:100%; height: 33px; display: flex; border-radius: 14px 14px 0px 0px; border-bottom: 2px solid #213f82; background-image: linear-gradient(to bottom, #7fb9ef, #5babff, #3976c7, #1b49a7); cursor: pointer; }
-.browser-hotbar-text { color: deecf6; text-shadow: 1px 1px 00183e; text-align: left; padding-left: 8px; margin-top: 7px; font-size: 0.9em; font-family: arial; font-weight: 600; text-shadow: 1px 0px 3px #00183e}
-.browser-div { width:100%; height: auto; background-color: transparent; border: 1px solid #9e9ea9; border-top: 1px solid rgba(255, 255, 255, 0.25); display: flex;  }
-
-
-.exit-button { border: none; background: transparent; cursor: pointer; width: 27px; height: 27px; margin-top: 1px; margin-right: 2px; padding: 0; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/exit-Buttons.png?raw=true'); }
+.win-btn, .hotbar-button { border: none; background: transparent; cursor: pointer; padding: 0; display: inline-flex; align-items: center; }
+.minimize-button { width: 27px; height: 27px; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/enhance-Buttons.png?raw=true'); }
+.minimize-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/enhance-Buttons-sad.png?raw=true'); }
+.enhance-button { width: 27px; height: 27px; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/window-Buttons.png?raw=true'); }
+.enhance-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/window-Buttons-sad.png?raw=true'); }
+.exit-button { width: 27px; height: 27px; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/exit-Buttons.png?raw=true'); }
 .exit-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/exit-Buttons-sad.png?raw=true'); }
 
-.minimize-button { border: none; background: transparent; cursor: pointer; width: 27px; height: 27px; margin-top: 1px; margin-right: 2px; padding: 0; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/enhance-Buttons.png?raw=true'); }
-.minimize-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/enhance-Buttons-sad.png?raw=true'); }
+.l-arrow-button { width: 32px; height: 32px; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-left-sad.png?raw=true'); }
+.l-arrow-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-left.png?raw=true'); }
+.r-arrow-button { width: 32px; height: 32px; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-right-sat.png?raw=true'); }
+.r-arrow-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-right.png?raw=true'); }
+.reload-button { width: 28px; height: 28px; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/refresh_button.png?raw=true'); }
+.reload-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/refresh_button-sad.png?raw=true'); }
+.stop-button { width: 30px; height: 30px; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/leave_button-sad.png?raw=true'); }
+.stop-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/leave_button.png?raw=true'); }
+.bookmark-button { width: 31px; height: 31px; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/bookmark-Buttons.png?raw=true'); }
+.home-button { width: 28px; height: 28px; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/house_button-1.png?raw=true'); }
 
-.enhance-button { border: none; background: transparent; cursor: pointer; width: 27px; height: 27px; margin-top: 1px; margin-right: 2px; padding: 0; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/window-Buttons.png?raw=true'); }
-.enhance-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/window-Buttons-sad.png?raw=true'); }
+.address-box { display: flex; align-items: center; flex: 1; background: #fff; border: 1px solid #9e9ea9; height: 28px; padding-left: 4px; }
+.icon-button { height: 20px; width: 20px; margin-right: 6px; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/myburrowlogo-small-red.png?raw=true'); }
+.browser-input { height: 25px; width: 100%; border: none; outline: none; font-size: 13px;}
+.hootle-input { height: 28px; width: 180px; padding-left: 6px; border: 1px solid #9e9ea9; }
 
-.hotbar-button {border: none; background: transparent; cursor: pointer;}
-
-.r-arrow-button {border: none; background: transparent; cursor: pointer; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-right-sat.png?raw=true'); margin-left:3; margin-top:-2; width: 34; height: 34;)}
-.r-arrow-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-right.png?raw=true');}
-
-.l-arrow-button {border: none; background: transparent; cursor: pointer; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-left-sad.png?raw=true'); margin-right:-3;margin-left:-6; margin-top:-2; width: 34; height: 34;)}
-.l-arrow-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-left.png?raw=true');}
-
-
-.reload-button{ border: none; background: transparent; cursor: pointer; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/refresh_button.png?raw=true'); margin-top:-2;margin-left:-2; width: 29; height: 28;}
-.reload-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/refresh_button-sad.png?raw=true');}
-
-.stop-button{ border: none; background: transparent; cursor: pointer; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/leave_button-sad.png?raw=true'); margin-left:5; width: 31; height: 31;}
-.stop-button:hover { content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/leave_button.png?raw=true');}
-
-.bookmark-button{ border: none; background: transparent; cursor: pointer; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/bookmark-Buttons.png?raw=true'); margin-left:8;margin-top:0; width: 33; height: 32;}
-
-.home-button{ border: none; background: transparent; cursor: pointer; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/house_button-1.png?raw=true'); margin-left:7;margin-top:1; width:28; height:28;}
+.f-text { padding: 3px 8px; color: #1d1429; font-size: 0.77em; cursor: pointer; }
+.f-text:hover, .bookmark-text:hover { background: #fff; color: #000; }
+.bookmark-text { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; color: #1d1429; font-size: 0.85em; text-decoration: none; cursor: pointer; }
 
 
-.browser-input{height: 29px; width: 607px; margin-top:3px; margin-left:11px; padding-left: 5; border-radius:0; border: 1px solid #9e9ea9;}
-.icon-button { height: 26px; width: 26px; margin:4 -42 0 11; z-index: 1; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/myburrowlogo-small-red.png?raw=true') }
+/* MYBURROW HEADER & PAGE */
+.page-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; background: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/magenta_skulls_background.png?raw=true'); background-size: 150px auto; padding-bottom: 40px; }
+.site-banner { display: flex; justify-content: space-between; align-items: flex-start; background: #8e1f2f; padding: 14px 18px; }
+.banner-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.search-row { display: flex; align-items: center; gap: 6px; font-family: Verdana, sans-serif; font-size: 12px; }
+.search-row input { height: 22px; width: 220px; border-radius: 0; border: 1px solid #000; }
+.search-row button { height: 22px; font-family: Verdana, sans-serif; border: 2px inset #000; border-radius: 2px; font-size: 11px; cursor: pointer; }
+.i-text { font-family: 'ArialMT', Arial, sans-serif; font-size: 18px; color: #ffc37f; margin-top: 15px}
 
+.sub-nav { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; background: #af5955; padding: 4px 0; }
+.g-text, .h-text { padding: 3px 9px; font-size: 12px; font-family: Verdana, sans-serif; cursor: pointer; }
+.g-text { color: #f8fdfe; }
+.h-text { color: #ffc37f; }
+.g-text:hover, .h-text:hover { text-decoration: underline; color: #511500; }
+.vr { border-left: 2px solid #511500; height: 16px; }
 
+/* TWO-COLUMN GRID LAYOUT */
+.mega-div { width: 100%; padding: 20px 16px; display: flex; justify-content: center; }
+.interior-div { width: 100%; max-width: 900px; display: grid; grid-template-columns: 365px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 820px) { .interior-div { grid-template-columns: 1fr; } }
 
+.nav-div, .nav-article { display: flex; flex-direction: column; gap: 18px; width: 100%; }
 
-/* ------------------------- */
-/* MY BURROW - STYLING */
+/* CARDS & BLOCKS */
+.block, .block-1 { width: 100%; background: rgba(0,0,0,0.88); padding: 12px; border: 3px solid #e853dc; }
+.block { background: #000; }
+.l-header-block { background: #e853dc; color: #000; font-size: 22px; padding: 6px 10px; margin: -12px -12px 12px -12px; font-weight: bold; }
+.header-block { background: #e853dc; padding: 4px 10px; margin: -12px -12px 12px -12px; display: flex; align-items: center; }
+.header-text { font-size: 15px !important; color: #000 !important; font-weight: bold !important; font-family: Verdana, sans-serif !important; }
+.header-link { font-size: 12px !important; color: #003bc5 !important; margin-left: auto !important; cursor: pointer; }
+.header-link:hover { text-decoration: underline; }
 
+/* PROFILE BOX */
+.profile-top { display: flex; gap: 12px; align-items: flex-start; }
+.avatar-div { width: 52%; flex-shrink: 0; }
+.avatar { content: url('https://static.wixstatic.com/media/d7e5d4_8866c694435449b0a1fe0fd40f8bd70e~mv2.png'); width: 100%; height: auto; display: block; border: 3px solid #5885df; }
+.profile-meta p { font-size: 13px; }
+.profile-links { display: flex; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px solid #333; }
+.profile-links p { font-size: 12px; font-family: Verdana, sans-serif; }
+.blue-link { color: #5885df !important; cursor: pointer; }
 
-header { background-color: #666; text-align: center; font-size: 35px; color: white; }
+/* CONTACTS & MUSIC PLAYER */
+.contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.contacts-grid p { font-size: 12px; font-family: Verdana, sans-serif; cursor: pointer; }
+.contacts-grid p:hover { color: #e853dc; text-decoration: underline; }
 
+.music-box { width: 100%; padding: 10px; border-radius: 5px; background: #fff; border: 1px solid #000; }
+.music-top { display: flex; align-items: center; gap: 10px; }
+.music-btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 5px; font-weight: 600; cursor: pointer; background: linear-gradient(0deg, #d2d7e3, #e2e9ee); color: #000; border: 1px solid #000; text-decoration: none; }
+#playBtn { width: 50px; height: 50px; font-size: 24px; }
+.music-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+#seek { flex: 1; accent-color: #797c83; cursor: pointer; }
+#time { font-variant-numeric: tabular-nums; font-size: 12px; color: #000; font-family: Verdana, sans-serif; }
 
-footer { background-color: #777; padding: 10px; text-align: center; color: white; }
+/* TOP 8 GRID */
+.t-8-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.t-8-div { display: flex; flex-direction: column; align-items: center; }
+.t-8-avatar { width: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; background: #000; border: 2px solid #e853dc; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/Failed-content.png?raw=true'); }
+.t-8-name { margin-top: 5px; text-align: center; color: #e853dc !important; font-family: Verdana, sans-serif !important; font-weight: bold !important; font-size: 11px !important; word-break: break-word; }
 
+/* INTERESTS TABLE */
+.interests-table { display: grid; grid-template-columns: 140px 1fr; gap: 4px; }
+.table-head { background: #C551C5; color: #000 !important; font-weight: bold; padding: 7px 9px; font-size: 12px !important; font-family: Verdana, sans-serif !important; }
+.table-text { background: rgba(255,255,255,0.08); padding: 7px 9px; font-size: 12px !important; font-family: Verdana, sans-serif!important; }
 
-p { font-family: "SegoeUI", sans-serif;  font-optical-sizing: auto; font-style: normal; color: white; word-wrap: break-word; font-size: calc(0.7vw + 0.7vh); }
-
-.avatar { content: url('https://static.wixstatic.com/media/d7e5d4_8866c694435449b0a1fe0fd40f8bd70e~mv2.png'); height: auto; width: 96%; border: 3px solid #5885df; margin-left:10;}
-.avatar-div { width: 54%;}
-
-
-.l-header-block { width:100%: height: 40px; background-color: #e853dc; font-size: calc(2.2vw + 1.1vh); padding: 4 10 3; font-weight: bold;}
-.header-block { width:100%: height: 50px; background-color: #e853dc; font-size: calc(1vw + 1vh); padding: 2 10 4; font-weight: 550; margin: -10 -10 5 -10; display:flex;}
-.header-text {font-size: calc(1vw + 1vh) !important; color: #000000 !important; font-weight: 550 !important; font-family: Verdana !important; margin: 1; !important;}
-.header-link {font-size: calc(0.9vw + 0.9vh) !important; color: #003bc5!important; font-weight: 300 !important; margin-left: auto !important;  margin-top: 2 !important; margin-bottom: 0 !important; cursor: pointer;}
-
-.block { width:  calc(23vw + 15vh); background-color: black; margin: calc(1.1vw + 1.1vh) 0 calc(1.1vw + 1.1vh) 0; padding: 10 10 1; margin-left: auto; border: 3px solid #e853dc; }
-.block p { font-size: calc(0.8vw + 0.8vh); }
-
-.block-1 { width:100%; background-color: rgba(0,0,0,0.5); margin: 20 0 20 0; padding: 10 10 1; border: 3px solid #e853dc; }
-.block-1 p { color: white; font-size: calc(0.8vw + 0.8vh); }
-
-.table-head {background: #C551C5; width: 32%; text-align: left;  grid-area: menu; padding: 9 7 7 9; margin: 2; font-size: calc(0.75vw + 0.75vh) !important; font-family: Verdana !important;}
-.table-text {width: 70%; background: rgba(0,0,0,0.5) ; margin: 0 2 2; padding: 9 7 7 9; font-size: calc(0.75vw + 0.75vh) !important;  font-family: Verdana !important;}
-
-
-.f-text { background-color: transparent; height:100%; padding: 3 8 3 8; margin-top: 0px; margin-left:5px; margin-bottom:1px; color: 1d1429; font-size: 0.77em; cursor: pointer; }
-.f-text:hover { background-color: white; color: black;}
-
-
-.bookmark-text { background-color: transparent; height:100%; padding: 3 5 3 2; color: 1d1429; cursor: pointer; font-size: 0.87em; margin: 0 -2 0 5; text-decoration: none}
-.bookmark-text:hover { background-color: white; color: black; }
-
-
-.g-text { background-color: transparent; height:100%; padding: 7px; margin-top: 0px; margin-left:3px; color: f8fdfe; font-size: 0.42em; font-family: Verdana, sans-serif; 
-  margin: 0 -3 0 -3; cursor: pointer; }
-.g-text:hover { text-decoration: underline; color: #511500; }
-
-
-.h-text {  background-color: transparent; height:100%; padding: 7px; margin-top: 0px; margin-left:3px; color: ffc37f; font-size: 0.42em; font-family: Verdana, sans-serif; 
-  margin: 0 -3 0 -3; cursor: pointer; }
-.h-text:hover { text-decoration: underline; color: #511500; }
-
-
-.vr { border-left: 2px solid #511500; margin: 5 6 0 5; height: 21px; }
-
-
-.i-text { background-color: transparent; height:100%; padding: 5px; font-family: 'ArialMT'; margin: 20 20 0 -8; font-size: 0.7em; ; color: ffc37f; }
-
-/* ------------------------- */
-/* COMMENTS FOR MY BURROW */
-
-.comment-div { border-bottom: solid 1px #e853dc; padding: 5 5 5 0; display: flex; }
-
-.comment-avatar { width:calc(3.2vw + 3.2vh); height:calc(3vw + 3vh); background: black; border: solid 2px #e853dc; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/Failed-content.png?raw=true') }
-.comment-username { color: #e853dc !important; font-family: verdana !important; font-weight: bold !important; }
-.comment-date {color: #7e7ca3 !important; font-family: arial !important; margin-left: 18; }
-.comment-text { margin: -10 10 0 0; } 
-
-.c-div-left { margin-left: 10 }
-.c-div-top { display: flex; margin: -12 10 0 0 }
-
-
-.t-8-row { display:flex; width: 100% }
-.t-8-avatar { width: 100%; height: 80%; background-color: black; border: solid 2px #e853dc; margin-top: 4; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/Failed-content.png?raw=true') }
-.t-8-name { margin:1 0 0 0; text-align: center; color: #e853dc !important; font-family: verdana !important; font-weight: 600 !important; }
-.t-8-div { margin-left: 2; margin-right: 6; width: 30%; height: calc(8vw + 8vh)}
-
-
-
-
+/* COMMENTS */
+.comment-list { display: flex; flex-direction: column; gap: 12px; }
+.comment-div { border-bottom: 1px solid #e853dc; padding-bottom: 12px; display: flex; gap: 12px; align-items: flex-start; }
+.comment-div:last-child { border-bottom: none; padding-bottom: 0; }
+.comment-avatar { width: 60px; height: 50px; flex-shrink: 0; object-fit: cover; background: #000; border: 2px solid #e853dc; content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/Failed-content.png?raw=true'); }
+.c-div-left { flex: 1; min-width: 0; }
+.c-div-top { display: flex; align-items: baseline; gap: 14px; margin-bottom: 4px; }
+.comment-username { color: #e853dc !important; font-family: Verdana, sans-serif !important; font-weight: bold !important; font-size: 13px !important; }
+.comment-date { color: #7e7ca3 !important; font-size: 11px !important; }
+.comment-text { font-size: 13px; }
 </style>
+
+
 
 <head>
 <link rel="icon" type="image/x-icon" href="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/myburrowlogo-small-red.png?raw=true">
@@ -157,441 +142,339 @@ p { font-family: "SegoeUI", sans-serif;  font-optical-sizing: auto; font-style: 
 
 
 
+<body>
 
-
-<div style="position: sticky; top:0; background: linear-gradient(90deg, #e1e4ec, #d9deca)">
-  <div class="browser-hotbar"> 
-     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/Im-icon.png?raw=true" style=" margin: 3 0 0 15; height:25px">
-     <p class="browser-hotbar-text"> x923mild_red9x1212x - MyBurrow.com - IM network</p>
-
-     <div style="display: flex; margin-left: auto; margin-right: 6"> 
-<button type="button" onclick="exitFullscreen()" class="minimize-button">
-     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/enhance-Buttons.png?raw=true" class="minimize-button">
-</button>
-<button type="button" onclick="document.documentElement.requestFullscreen()" class="enhance-button">
-     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/window-Buttons.png?raw=true" class="enhance-button">
-</button>
-<button type="button" onclick="window.close()" class="exit-button"> 
-     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/exit-Buttons.png?raw=true" class="exit-button">
-</button>
-     </div>
-
-  </div>
-<div class="browser-div" style="background-color: rgba(238, 240, 244,0.5);"> 
-     <p class="f-text"> <u>F</u>ile </p> 
-     <p class="f-text"> <u>E</u>dit</p> 
-     <p class="f-text"> <u>V</u>iew</p> 
-     <p class="f-text"> <u>G</u>o </p>
-     <p class="f-text"> <u>B</u>ookmarks </p> 
-     <p class="f-text"> <u>O</u>ptions </p> 
-     <p class="f-text"> <u>T</u>ools </p> 
-     <p class="f-text"> <u>H</u>elp </p>
-</div>
-
-<div class="browser-div"> 
-
-     <button type="button "onclick="history.back()" class="hotbar-button"><img class="l-arrow-button"></button>
-
-     <p style="color:#1d1429;font-size: 0.8em; margin: 9 0 0 0; cursor: pointer;"> Back </p>
-
-     <button type="button "onclick="history.forward()" class="hotbar-button"><img class="r-arrow-button"></button>
-
-     <button type="button "onclick="window.location.reload();" class="hotbar-button"> <img class="reload-button"></button>
-
-     <img class="stop-button">
-     <img class="bookmark-button">
-     <img class="home-button">
-     <img class="icon-button">
-     <input type="text" value="&emsp; &ensp; https://www.myburrow.com/users/x923mild_red9x1212x/" class="browser-input">
-
-     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/dropdown-Buttons.png?raw=true" width="23" height="31" style="margin-left:-4px;margin-top:2;">
-     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/go-Buttons.png?raw=true" width="50" height="31" style="margin-left:5;margin-top:1; cursor: pointer;">
- 
-     <input type="text" placeholder="Hootle" class="browser-input" style="width:200">
-</div>
-
-
-<div class="browser-div">
-     <a class="bookmark-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/">
-     <p class="bookmark-text"> 
-     <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/house_button.png?raw=true" style="margin:-4 2 -4 -4; width: 18; height: 18;"> 
-     Home Page</p>
-     </a>
-
-     <a class="bookmark-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/all-characters">
-     <p class="bookmark-text"> All Characters</p>
-     </a>
-
-     <a class="bookmark-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/biliotecha">
-     <p class="bookmark-text"> The Library (bookplace)</p>
-     </a>
-
-     <a class="bookmark-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/the-creator">
-     <p class="bookmark-text"> Loser's site</p>
-     </a>
-  </div>
-</div>
-
-
-
-
-<div style="height: 100%; overflow-y: auto; overflow-x: hidden; background-image: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/magenta_skulls_background.png?raw=true'); background-size: 150px auto; ">
-<header>
-<div style="display:flex; background-color:#8e1f2f;"> 
-<img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/myburrowlogo.png?raw=true" width="auto" height="90" style="margin-top:20; margin-bottom:20; margin-left:15;"> 
-  <div style="margin-left: auto;">
-  <div style="display: flex;">
-    <p style="font-size: 0.35em; font-family: Verdana, sans-serif; margin: 14 7 0 0;"> Search MyBurrow</p> 
-    <input type="text" style="height: 22px; width: 240px; margin-top:10px; margin-right:10px; border-radius:0; margin-left: auto;"> 
-    <button style="height:22px; width:30px; font-family: Verdana, sans-serif; border: 2px inset black; border-radius: 2px; margin: 10 27 0 3; font-size: 0.28em;"> Go 
-    </button>
-    <p style="font-size: 0.4em; font-family: Verdana, sans-serif; font-weight: bold; color: white; cursor: pointer;">Help |</p> 
-    <p style="font-size: 0.4em; font-family: Verdana, sans-serif; font-weight: bold; color: white; margin-right: 15; cursor: pointer;">&ensp;LogOut</p>
-  </div>
-  <div style="display:flex; ">
-    <p class="i-text"> Viewing...  &nbsp; x923mild_red9x1212x's Burrow </p>
-  </div>
-  </div>
-</div>
-<div style="display:flex; background-color:#af5955; justify-content: center; "> 
-     <p class="g-text"> Home</p>
-     <div class="vr"></div>
-     <p class="g-text"> Browse</p>
-     <div class="vr"></div>
-     <p class="g-text"> Search</p>
-     <div class="vr"></div>
-     <p class="g-text"> Invite</p>
-     <div class="vr"></div>
-     <p class="g-text"> Film</p>
-     <div class="vr"></div>
-     <p class="h-text"> Mail</p>
-     <div class="vr"></div>
-     <p class="h-text"> Blog</p>
-     <div class="vr"></div>
-     <p class="h-text"> Film</p>
-     <div class="vr"></div>
-     <p class="h-text"> Poetry</p>
-     <div class="vr"></div>
-     <p class="h-text"> Groups</p>
-     <div class="vr"></div>
-     <p class="h-text"> Events</p>
-     <div class="vr"></div>
-     <p class="h-text"> Videos</p>
-     <div class="vr"></div>
-     <p class="h-text"> Music</p>
-</div>
-</header>
-
-
-<!-- BELOW THIS IS THE REST OF THE SITE!! -->
-
-
-<div style="display: flex; width: 100%;">
-<div class="nav-div">
-  <div style="width:  calc(23vw + 15vh); height: auto; background-color: black; margin-left: auto;">
-     <div class="l-header-block"> x923mild_red9x1212x </div>
-        <div style="width:  calc(23vw + 15vh); height: auto; background-color: red; margin-left: auto; background-color: black; display: flex;">
-        <div class="avatar-div"> <img class="avatar" style="border" > 
-     </div>
-     <div style="background-color: black; width:47%; padding-left:8;"> 
-        <p style="font-size:  calc(0.75vw + 0.75vh); margin-top: 12; margin-bottom: 0;"> "Mood: Fucking  overwelmed" <br><br> Genderfluid <br> 17 years old <br> Stonewolf, Montana United Nations <br><br> <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/online_button-sad.png?raw=true" width="auto" height="40" style="margin: 0 0 -13 0" > Offline  <br> <br> Sign Up: <br> 5/09/1192 <br><br> Last Login: <br> 7/22/1199 <br></p>  
-     </div> 
-  </div>
-
-  <div style="display:flex; margin-left: 33; margin-top: -11; font-size:  2em;"> 
-     <p style="font-family: Verdana, sans-serif;"> View My: </p> 
-     <p style="color:#5885df; font-family: Verdana, sans-serif;"> &nbsp;Pics |&ensp;</p> 
-    
-     <p style="font-family: Verdana, sans-serif; color: #5885df;" > Videos </p>  
-     <p style="margin-left: auto; font-family: Verdana, sans-serif; margin-right: 35" id="m-profile-views">Profile Views -</p> </div>
-</div>
-
-
-
-<div class="block" style="margin-top: 10;"> 
-<div class="header-block"> About Me </div>
-<p>"Ima cold-hearted birch, mess with me n u'll get pwned..."</p> 
-</div>
-
-
-<div class="block" > 
-<div class="header-block"> My Contacts </div>
-<div style="font-size: calc(.9vw + .9vh); Display:flex;"> 
-<div style="width:50%;"><p>WOOF ME <br> ADD ME <br> INSTANT MSG <br> ADD GROUP </p> </div>
-<div style="width:50%;"><p> FORWARD <br> ADD AS FAV <br> BURY ME <br> PAT ME</p> </div></div></div>
-
-<div class="block">
-<div class="header-block">
-<p class="header-text"> Who I'd Like to meet </p>
-</div>
-<p>Anyone who can handle my energy</p>
-</div>
-
-
-<!-- MUSIC PLAYER -->
-
-<div class="block">
-  <div class="header-block">
-    <p class="header-text"> My Music </p>
-    <p class="header-link"> (View all music) </p>
-</div>
-  <div style="margin-bottom:5;">
- 
-<div style="width: 100%; padding: 12px; border-radius: 5px; background: white; border: 1px solid black;">
-  <audio id="audio" src="https://github.com/seasoncookie/Stonewolf/raw/refs/heads/main/Images/Mildred/2026-12-30%2017-06-16.mp3" preload="metadata"></audio>
-
-  <div style="display: flex; align-items: center; gap: 12px;">
-    <button id="playBtn" type="button" style="display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 5px; font-weight: 600; cursor: pointer; background: linear-gradient(0deg, #d2d7e3, #e2e9ee); color: black; border: 1px solid black; font-size: 28px; padding: 0;">▶</button>
-    <div id="title">
-      <p style="font-family: verdana; font-weight: bold; margin: -24px 0 0 9px; font-size: 19px; color:black;">F the world</p>
-      <p style="font-family: verdana; margin: 0 0 0 9px; color:black;">Dorian Electra</p>
+<!-- HTML BROWSER BAR -->
+<div class="browser-top">
+  <div class="browser-hotbar">
+    <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/Im-icon.png?raw=true" height="24" alt="">
+    <span class="browser-hotbar-text">x923mild_red9x1212x - MyBurrow.com - IM network</span>
+    <div class="window-controls">
+      <button type="button" onclick="document.exitFullscreen()" class="win-btn minimize-button"></button>
+      <button type="button" onclick="document.documentElement.requestFullscreen()" class="win-btn enhance-button"></button>
+      <button type="button" onclick="window.close()" class="win-btn exit-button"></button>
     </div>
   </div>
 
-  <div style="display: flex;">
-    <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek" style="margin: 6px 5px -15px -3px;" />
-    <span id="time" style="font-variant-numeric: tabular-nums; font-size: 0.875rem; color: black; font-family: verdana; margin-top: 19px; margin-left: 5px;">0:00 / 0:00</span>
-    <a href="https://www.youtube.com/watch?v=aLnVLo6uxqo&list=RDaLnVLo6uxqo&start_radio=1" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; border-radius: 5px; width: 30px; height: 30px; font-weight: 600; cursor: pointer; background: linear-gradient(0deg, #d2d7e3, #e2e9ee); color: black; border: 1px solid black; font-size: 33px; margin-left: 10px; margin-right: 5px; margin-top: 8px; text-decoration: none;">+</a>
-  </div>
-</div>
-  </div>
-</div>
-
-<div class="block">
-<p style="margin-top: 5;"> MyBurrow URL: http://www.myburrow.com/x923mild_red9x1212x</p>
-</div>
-
-<div class="block"> 
-<p style="margin-top: 5;">Groups: 𝔘𝔫𝔎𝔦𝔫𝔡𝔫𝔢𝔰𝔰 </p>
-<p>Buddies: 9</p>
-<p>Favorites: 35</p>
-</div>
-  
-<div class="block"> 
-<div class="header-block"> 
-<p class="header-text"> My  Bulletin Space </p>
-</div>
-
-<br><br>
-<input type="checkbox" id="loser" name="loserbox" value="Loser">
-  <label for="loser" style="color:white"> Confirm you are a Loser</label><br>
-<br><br>
-
-</div>
-
-<div class="block"> 
-<div class="header-block"> 
-<p class="header-text"> My  Events </p>
-</div>
-<br><br>
-<p>This space is empty...</p> 
-<br><br>
-</div>
-</div>
-
-
-
-
-  
-
-
-
-<div class="nav-article">
- <br>
-<div class="block-1"> 
-  <div class="header-block">
-  <p class="header-text"> My Top 8 </p> 
-  <p class="header-link "> (View all 9 buddies) </p> 
+  <div class="browser-div" style="background: rgba(238, 240, 244, 0.5);">
+    <span class="f-text"><u>F</u>ile</span>
+    <span class="f-text"><u>E</u>dit</span>
+    <span class="f-text"><u>V</u>iew</span>
+    <span class="f-text"><u>G</u>o</span>
+    <span class="f-text"><u>B</u>ookmarks</span>
+    <span class="f-text"><u>O</u>ptions</span>
+    <span class="f-text"><u>T</u>ools</span>
+    <span class="f-text"><u>H</u>elp</span>
   </div>
 
-  
- <div class="t-8-row">
+  <div class="browser-div">
+    <button type="button" onclick="history.back()" class="hotbar-button"><img class="l-arrow-button" alt=""></button>
+    <span style="color:#1d1429; font-size: 0.8em; cursor: pointer;">Back</span>
+    <button type="button" onclick="history.forward()" class="hotbar-button"><img class="r-arrow-button" alt=""></button>
+    <button type="button" onclick="window.location.reload()" class="hotbar-button"><img class="reload-button" alt=""></button>
+    <img class="stop-button" alt="">
+    <img class="bookmark-button" alt="">
+    <img class="home-button" alt="">
 
-  <div class="t-8-div">
-  <img class="t-8-avatar" style="content: url('https://static.wixstatic.com/media/d7e5d4_d2b73bf5b219423fbfef5df9cf3c0428~mv2.jpg')"> 
-  <p class="t-8-name"> fisshEat0r<p>
+    <div class="address-box">
+      <img class="icon-button" alt="">
+      <input type="text" value="https://myburrow.com" class="browser-input">
+    </div>
+
+    <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/dropdown-Buttons.png?raw=true" width="23" height="28" style="cursor: pointer; margin-left: -6px" alt="">
+    <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/go-Buttons.png?raw=true" width="48" height="28" style="cursor: pointer;" alt="">
+
+    <input type="text" placeholder="Hootle" class="hootle-input">
   </div>
 
-  <div class="t-8-div">
-  <img class="t-8-avatar" style="content: url('https://static.wixstatic.com/media/d7e5d4_43f96a3ed4c34069b30a0b53503655b4~mv2.jpg')"> 
-  <p class="t-8-name"> mio [nemesis]<p>
+  <div class="browser-div">
+    <a class="bookmark-text" href="https://seasoncookie.wixsite.com/a-tales-hollow">
+      <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/house_button.png?raw=true" width="16" height="16" alt="">
+      Home Page
+    </a>
+    <a class="bookmark-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/all-characters">All Characters</a>
+    <a class="bookmark-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/biliotecha">The Library (bookplace)</a>
+    <a class="bookmark-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/the-creator">Loser's site</a>
   </div>
+</div>
 
-  <div class="t-8-div">
-  <img class="t-8-avatar" style="content: url('https://static.wixstatic.com/media/d7e5d4_686db2e6773941b3bbf2543e70f8a209~mv2.jpg')"> 
-  <p class="t-8-name"> ChChgrammy<p>
+<!-- MYBURROW WEBPAGE -->
+<div class="page-scroll">
+  <header>
+    <div class="site-banner">
+      <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/myburrowlogo.png?raw=true" height="85" alt="MyBurrow">
+      <div class="banner-right">
+        <div class="search-row">
+          <span>Search MyBurrow</span>
+          <input type="text">
+          <button type="button">Go</button>
+          <span style="font-weight: bold; cursor: pointer; margin-left: 8px;">Help |</span>
+          <span style="font-weight: bold; cursor: pointer;">LogOut</span>
+        </div>
+        <span class="i-text">Viewing... &nbsp; x923mild_red9x1212x's Burrow</span>
+      </div>
+    </div>
+
+    <nav class="sub-nav">
+      <span class="g-text">Home</span><div class="vr"></div>
+      <span class="g-text">Browse</span><div class="vr"></div>
+      <span class="g-text">Search</span><div class="vr"></div>
+      <span class="g-text">Invite</span><div class="vr"></div>
+      <span class="g-text">Film</span><div class="vr"></div>
+      <span class="h-text">Mail</span><div class="vr"></div>
+      <span class="h-text">Blog</span><div class="vr"></div>
+      <span class="h-text">Film</span><div class="vr"></div>
+      <span class="h-text">Poetry</span><div class="vr"></div>
+      <span class="h-text">Groups</span><div class="vr"></div>
+      <span class="h-text">Events</span><div class="vr"></div>
+      <span class="h-text">Videos</span><div class="vr"></div>
+      <span class="h-text">Music</span>
+    </nav>
+  </header>
+
+  <!-- MILDRED WEBPAGE -->
+  <div class="mega-div">
+    <div class="interior-div">
+
+      <!-- LEFT COLUMN -->
+      <div class="nav-div">
+        <div class="block">
+          <div class="l-header-block">x923mild_red9x1212x</div>
+          <div class="profile-top">
+            <div class="avatar-div"><img class="avatar" alt="Mildred"></div>
+            <div class="profile-meta">
+              <p>
+                "Mood: Fucking overwelmed"<br><br>
+                Genderfluid<br>17 years old<br>Stonewolf, Montana United Nations<br><br>
+                <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/offline_button.png?raw=true" height="32" style="vertical-align: middle;" alt=""> Offline<br>
+                <br> Last Login:<br>7/22/1199
+              </p>
+            </div>
+          </div>
+          <div class="profile-links">
+            <p>View My: <span class="blue-link">Pics</span> | <span class="blue-link">Videos</span></p>
+            <p style="margin-left: auto;" id="m-profile-views">Profile Views -</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="header-block"><p class="header-text">About Me</p></div>
+          <p>"Ima cold-hearted birch, mess with me n u'll get pwned..."</p>
+        </div>
+
+        <div class="block">
+          <div class="header-block"><p class="header-text">My Contacts</p></div>
+          <div class="contacts-grid">
+            <p>WOOF ME</p><p>FORWARD</p>
+            <p>ADD ME</p><p>ADD AS FAV</p>
+            <p>INSTANT MSG</p><p>BURY ME</p>
+            <p>ADD GROUP</p><p>PAT ME</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="header-block"><p class="header-text">Who I'd Like to Meet</p></div>
+          <p>Anyone who can handle my energy</p>
+        </div>
+
+        <div class="block">
+          <p>MyBurrow URL:<br>http://myburrow.com</p>
+        </div>
+
+        <div class="block">
+          <p>Groups: 𝔘𝔫𝔎𝔦𝔫𝔡𝔫𝔢𝔰𝔰<br>Buddies: 9<br>Favorites: 35</p>
+        </div>
+        
+         <!-- MUSIC PLAYER -->
+        <div class="block">
+          <div class="header-block">
+            <p class="header-text">My Music</p>
+            <p class="header-link">(View all music)</p>
+          </div>
+          <div class="music-box">
+            <audio id="audio" src="https://github.com/seasoncookie/Stonewolf/raw/refs/heads/main/Images/Mildred/2026-12-30%2017-06-16.mp3" preload="metadata"></audio>
+            <div class="music-top">
+              <button id="playBtn" type="button" class="music-btn">▶</button>
+              <div>
+                <p style="font-family: Verdana; font-weight: bold; font-size: 17px; color: #000;">F the world</p>
+                <p style="font-family: Verdana; font-size: 13px; color: #000;">Dorian Electra</p>
+              </div>
+            </div>
+            <div class="music-controls">
+              <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+              <span id="time">0:00 / 0:00</span>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="music-btn" style="width: 28px; height: 28px; font-size: 22px;">+</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="header-block"><p class="header-text">My Bulletin Space</p></div>
+          <div style="padding: 18px 0;">
+            <input type="checkbox" id="loser" name="loserbox" value="Loser">
+            <label for="loser" style="color: #fff; font-size: 14px;">Confirm you are a Loser</label>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="header-block"><p class="header-text">My Events</p></div>
+          <p style="padding: 18px 0;">This space is empty...</p>
+        </div>
+      </div>
+      
+      
+      
+      <!-- NAV-ARTICLE -->
+      <!-- RIGHT COLUMN -->
+      <div class="nav-article">
+        <br>
+        <div class="block-1">
+          <div class="header-block">
+            <p class="header-text">My Top 8</p>
+            <p class="header-link">(View all 9 buddies)</p>
+          </div>
+          <div class="t-8-row">
+            <div class="t-8-div"><img class="t-8-avatar" style="content: url('https://static.wixstatic.com/media/d7e5d4_d2b73bf5b219423fbfef5df9cf3c0428~mv2.jpg')" alt=""><p class="t-8-name">fisshEat0r</p></div>
+            <div class="t-8-div"><img class="t-8-avatar" style="content: url('https://static.wixstatic.com/media/d7e5d4_43f96a3ed4c34069b30a0b53503655b4~mv2.jpg')" alt=""><p class="t-8-name">mio [nemesis]</p></div>
+            <div class="t-8-div"><img class="t-8-avatar" style="content: url('https://static.wixstatic.com/media/d7e5d4_686db2e6773941b3bbf2543e70f8a209~mv2.jpg')" alt=""><p class="t-8-name">ChChgrammy</p></div>
+            <div class="t-8-div"><img class="t-8-avatar" alt=""><p class="t-8-name">0odXeven</p></div>
+            <div class="t-8-div"><img class="t-8-avatar" alt=""><p class="t-8-name">Wondefulily</p></div>
+            <div class="t-8-div"><img class="t-8-avatar" alt=""><p class="t-8-name">Pakipee244</p></div>
+            <div class="t-8-div"><img class="t-8-avatar" alt=""><p class="t-8-name">TriTryer_umm</p></div>
+            <div class="t-8-div"><img class="t-8-avatar" alt=""><p class="t-8-name">SkULL4DAGRINDER</p></div>
+          </div>
+        </div>
+          
+           <!-- MY BLURBS -->
+        <div class="block-1">
+          <div class="header-block">
+            <p class="header-text">My Blurbs</p>
+            <p class="header-link">(View all blurbs)</p>
+          </div>
+          <p>
+            About Me:<br>
+            the names Mildred, I'm a cold hearted, "emotional" and depressed badass bitceh. Don't come crying to me when I hurt your feelings because I'll only hurt them more. I got magenta hair, NOT PINK oPeN YoUr EyEs LoSeRZ, red eyes that PIERCE the souls of my enemies. A amAaAzing boyfriendd! LYTTEAB &lt;3 Xeven. and Music... is my life... I'm in a Sick band called Unkindness, if your anyone worth anything you'd know that. I also had my ears pieced, 3 times ( yeah im that cool ). if you mess with any of my friends, ( except Mio ) I'll make you wish you were never born. I love Chillaxing and making out with my awsame boyfriend Xeven, if our love disgusts you, I'll smother you in your sleep.
+          </p>
+        </div>
+
+        <!-- MY INTERESTS -->
+        <div class="block-1">
+          <div class="header-block">
+            <p class="header-text">My Interests</p>
+          </div>
+          <div class="interests-table">
+            <p class="table-head">Full Name</p><p class="table-text">Mildred Mayflower Svoboda</p>
+            <p class="table-head">Nickname(s)</p><p class="table-text">the destoryer, mild</p>
+            <p class="table-head">Gender</p><p class="table-text">All ( you can't missgender me loser )</p>
+            <p class="table-head">Sexuality</p><p class="table-text">I like everyone, except you.</p>
+            <p class="table-head">Age</p><p class="table-text">17 years old</p>
+            <p class="table-head">Height</p><p class="table-text">4,11</p>
+            <p class="table-head">Birthday</p><p class="table-text">0/00/1182</p>
+            <p class="table-head">Star Sign</p><p class="table-text">Something UnEarthly</p>
+            <p class="table-head">Species</p><p class="table-text">Black Cat Mix</p>
+            <p class="table-head">Location</p><p class="table-text">Stonewolf, Montana</p>
+            <p class="table-head">Colours</p><p class="table-text">Magenta, black, red, DARK pInK</p>
+            <p class="table-head">Dream</p><p class="table-text">Fame, Fortune, Rockstar status</p>
+            <p class="table-head">Special Skills</p><p class="table-text">Music, playing the Guitar</p>
+            <p class="table-head">Hobbies</p><p class="table-text">Candle making</p>
+          </div>
+        </div>
+
+        <!-- COMMENTS -->
+        <div class="block-1">
+          <div class="header-block">
+            <p class="header-text">Comments</p>
+            <p class="header-link">(View all 4 comments)</p>
+          </div>
+          <div class="comment-list">
+
+            <div class="comment-div">
+              <img class="comment-avatar" alt="NaeNae">
+              <div class="c-div-left">
+                <div class="c-div-top">
+                  <p class="comment-username">NaeNae</p>
+                  <p class="comment-date">6/17/1199 &nbsp; 1:61 AM</p>
+                </div>
+                <p class="comment-text">Your new profile is so nice, i didn't even realize you could be pretty! &lt;3</p>
+              </div>
+            </div>
+
+            <div class="comment-div">
+              <img class="comment-avatar" style="content: url('https://static.wixstatic.com/media/d7e5d4_43f96a3ed4c34069b30a0b53503655b4~mv2.jpg')" alt="Mio">
+              <div class="c-div-left">
+                <div class="c-div-top">
+                  <p class="comment-username">Mio</p>
+                  <p class="comment-date">5/28/1199 &nbsp; 4:32 AM</p>
+                </div>
+                <p class="comment-text">hello</p>
+              </div>
+            </div>
+
+            <div class="comment-div">
+              <img class="comment-avatar" style="content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/glynn-916459_1280.jpg?raw=true')" alt="LooshTurhth999thel0rd">
+              <div class="c-div-left">
+                <div class="c-div-top">
+                  <p class="comment-username">LooshTurhth999thel0rd</p>
+                  <p class="comment-date">3/11/1196 &nbsp; 1:01 AM</p>
+                </div>
+                <p class="comment-text">PLEASE DON'T READ THIS. YOU WILL BE KISSED ON A FRIDAY BY THE LOVE OF YOUR LIFE.TOMORROW THE BEST DAY OF YOUR LIFE. NOW YOU'VE STARTED READING THIS. DON'T STOP. IF YOU DO YOU'LL DIE. THIS IS SO FREAKY. 1. say your name 10 times OUTLOUD 2. say your mom's name 5 times outloud 3. say your crushes name 3 times or else 4. paste this to 4 other users. if you do this, your crush will kiss you on a Friday and you won't die. but if you read this and do not paste this, then you will have very bad luck and DIE. SEND THIS TO 5 USERS IN 67 MINUTES. YOU TIME LIMIT. WHEN YOU'RE DONE PRESS F6 AND YOUR CRUSH'S NAME WILL APPEAR IN BIG LETTERS ON THE SCREEN. THIS IS SO FREAKY BECAUSE IT ACTUALLY WORKS</p>
+              </div>
+            </div>
+
+            <div class="comment-div">
+              <img class="comment-avatar" style="content: url('https://static.wixstatic.com/media/d7e5d4_8866c694435449b0a1fe0fd40f8bd70e~mv2.png')" alt="x923mild_red9x1212x">
+              <div class="c-div-left">
+                <div class="c-div-top">
+                  <p class="comment-username">x923mild_red9x1212x</p>
+                  <p class="comment-date">5/09/1192 &nbsp; 3:49 pm</p>
+                </div>
+                <p class="comment-text">first time on myburrowww :)</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
   </div>
-
-  <div class="t-8-div">
-  <img class="t-8-avatar"> 
-  <p class="t-8-name"> 0odXeven<p>
-  </div>
-
-
- </div>
-
-  
- <div class="t-8-row">
-
-  <div class="t-8-div"> 
-  <img class="t-8-avatar" src=""> 
-  <p class="t-8-name"> Wondefulily<p>
-  </div>
-
-  <div class="t-8-div">
-  <img class="t-8-avatar"> 
-  <p class="t-8-name"> Pakipee244<p>
-  </div>
-
-  <div class="t-8-div">
-  <img class="t-8-avatar"> 
-  <p class="t-8-name" style="font-size: calc(0.7vw + 0.7vh)"> TriTryer_umm <p>
-  </div>
-
-  <div class="t-8-div">
-  <img class="t-8-avatar"> 
-  <p class="t-8-name" style="font-size: calc(0.6vw + 0.6vh)"> SkULL4DAGRINDER<p>
-  </div>
-
- </div>
-
 </div>
-  
-
-<div class="block-1" style="margin: 0;">
-   <div class="header-block">
-   <p class="header-text"> My  Blurbs </p>
-   <p class="header-link"> (View all blurbs) </p> 
-   </div>
-   <p>About Me: <br> the names Mildred, I'm a cold hearted, "emotional" and depressed badass bitceh. 
-   Don't come crying to me when I hurt your feelings because I'll only hurt them more.
-   I got magenta hair, NOT PINK oPeN YoUr EyEs LoSeRZ, red eyes that PIERCE the souls of my enemies.
-   A amAaAzing boyfriendd! LYTTEAB 3 Xeven.
-   and Music... is my life... I'm in a Sick band called Unkindness, if your anyone worth anything you'd know that. 
-   I also had my ears pieced, 3 times ( yeah im that cool ). if you mess with any of my friends, ( except Mio ) I'll make you wish you were never born.
-   I love Chillaxing and making out with my awsame boyfriend Xeven, if our love disgusts you, I'll smother you in your sleep.</p>
-</div> 
-    
-
-<div class="block-1" style=" padding: 10 5 5 5">
-<div class="header-block" style="grid-area: header; margin: -11 -5 5 -5"> 
-<p class="header-text"> My  Interests </p>
-</div>
-<div style="display: flex;"> <p class="table-head"> Full Name </p> <p class="table-text"> Mildred Mayflower Svoboda </p></div>
-<div style="display: flex;"> <p class="table-head"> Nickname(s) </p> <p class="table-text"> the destoryer, mild </p></div>
-<div style="display: flex;"> <p class="table-head"> Gender </p> <p class="table-text"> All ( you can't missgender me loser ) </p></div>
-<div style="display: flex;"> <p class="table-head"> Sexuality </p> <p class="table-text"> I like everyone, except you. </p></div>
-<div style="display: flex;"> <p class="table-head"> Age </p> <p class="table-text"> 17 years old </p></div>
-<div style="display: flex;"> <p class="table-head"> Height </p> <p class="table-text"> 4,11 </p></div>
-<div style="display: flex;"> <p class="table-head"> Birthday </p> <p class="table-text"> 0/00/1182 </p></div>
-<div style="display: flex;"> <p class="table-head"> Star Sign </p> <p class="table-text"> Something UnEarthly </p></div>
-<div style="display: flex;"> <p class="table-head"> Species </p> <p class="table-text"> Black Cat Mix </p></div>
-<div style="display: flex;"> <p class="table-head"> Location </p> <p class="table-text"> Stonewolf, Montana </p></div>
-<div style="display: flex;"> <p class="table-head"> Colours </p> <p class="table-text"> Magenta, black, red, DARK pInK </p></div>
-<div style="display: flex;"> <p class="table-head"> Dream </p> <p class="table-text"> Fame, Fortune, Rockstar status </p></div>
-<div style="display: flex;"> <p class="table-head"> Special Skills </p> <p class="table-text"> Music, playing the Guitar </p></div>
-<div style="display: flex;"> <p class="table-head"> Hobbies </p> <p class="table-text"> Candle making </p></div>
-</div>
-
-
-<div class="block-1" style="margin: 0;">
-   <div class="header-block">
-   <p class="header-text"> Comments </p>
-   <p class="header-link"> (View all 4 comments) </p> 
-   </div>
-
-<div class="comment-div" >
-   <img class="comment-avatar"> 
-   <div class="c-div-left" >
-   <div class="c-div-top">
-      <p class="comment-username" > NaeNae</p>  
-      <p class="comment-date"> 6/17/1199 &nbsp; 1:61 AM</p>  
-   </div>
-   <p class="comment-text"> Your new profile is so nice, i didn't even realize you could be pretty! <3 </p>
-   </div>
-</div>
-
-<div class="comment-div" >
-   <img class="comment-avatar" style="content: url('https://static.wixstatic.com/media/d7e5d4_43f96a3ed4c34069b30a0b53503655b4~mv2.jpg')"> 
-   <div class="c-div-left" >
-   <div class="c-div-top">
-      <p class="comment-username" > Mio</p>  
-      <p class="comment-date"> 5/28/1199 &nbsp; 4:32 AM</p>  
-   </div>
-   <p class="comment-text"> hello </p>
-   </div>
-</div>
-
-<div class="comment-div" >
-   <img class="comment-avatar" style="content: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/glynn-916459_1280.jpg?raw=true')"> 
-   <div class="c-div-left" >
-   <div class="c-div-top">
-      <p class="comment-username"> LooshTurhth999thel0rd</p>  
-      <p class="comment-date"> 3/11/1196 &nbsp; 1:01 AM</p>  
-   </div>
-   <p class="comment-text"> PLEASE DON'T READ THIS. YOU WILL BE KISSED ON A FRIDAY BY THE LOVE OF YOUR LIFE.TOMORROW THE BEST DAY OF YOUR LIFE. NOW YOU'VE STARTED READING THIS. DON'T STOP. IF YOU DO YOU'LL DIE. THIS IS SO FREAKY. 1. say your name 10 times OUTLOUD 2. say your mom's name 5 times outloud 3. say your crushes name 3 times or else 4. paste this to 4 other users. if you do this, your crush will kiss you on a Friday and you won't die. but if you read this and do not paste this, then you will have very bad luck and DIE. SEND THIS TO 5 USERS IN 67 MINUTES. YOU TIME LIMIT. WHEN YOU'RE DONE PRESS F6 AND YOUR CRUSH'S NAME WILL APPEAR IN BIG LETTERS ON THE SCREEN. THIS IS SO FREAKY BECAUSE IT ACTUALLY WORKS </p>
-   </div>
-</div>
-
-
-<div class="comment-div" >
-   <img class="comment-avatar" style="content: url('https://static.wixstatic.com/media/d7e5d4_8866c694435449b0a1fe0fd40f8bd70e~mv2.png')">
-   <div class="c-div-left" >
-   <div class="c-div-top">
-      <p class="comment-username" > x923mild_red9x1212x</p>  
-      <p class="comment-date"> 5/09/1192 &nbsp; 3:49 pm</p>  
-   </div>
-   <p class="comment-text"> first time on myburrowww :) </p>
-   </div>
-</div>
-
-</div> 
-
-
-
-</div> 
-</div>
-
-
-<footer>
-  <p>Footer</p>
-<br> <br> <br> <br> <br> <br>
-</footer>
-</div>
-
 
 <script>
-    const audio = document.getElementById("audio");
-    const playBtn = document.getElementById("playBtn");
-    const seek = document.getElementById("seek");
-    const timeEl = document.getElementById("time");
+  const audio = document.getElementById("audio");
+  const playBtn = document.getElementById("playBtn");
+  const seek = document.getElementById("seek");
+  const timeEl = document.getElementById("time");
 
-    const fmt = (sec) => {
-      if (!Number.isFinite(sec)) return "0:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60).toString().padStart(2, "0");
-      return `${m}:${s}`;
-    };
+  const fmt = (sec) => {
+    if (!Number.isFinite(sec)) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60).toString().padStart(2, "0");
+    return `
+m:{s}`;
+  };
 
-    playBtn.addEventListener("click", () => {
-      if (audio.paused) audio.play();
-      else audio.pause();
-    });
+  playBtn.addEventListener("click", () => {
+    if (audio.paused) audio.play();
+    else audio.pause();
+  });
 
-    audio.addEventListener("play", () => (playBtn.textContent = "⏸"));
-    audio.addEventListener("pause", () => (playBtn.textContent = "▶"));
+  audio.addEventListener("play", () => (playBtn.textContent = "⏸"));
+  audio.addEventListener("pause", () => (playBtn.textContent = "▶"));
 
-    audio.addEventListener("loadedmetadata", () => {
-      seek.max = audio.duration || 0;
-      timeEl.textContent = `0:00 / ${fmt(audio.duration)}`;
-    });
+  audio.addEventListener("loadedmetadata", () => {
+    seek.max = audio.duration || 0;
+    timeEl.textContent = `0:00 / ${fmt(audio.duration)}`;
+  });
 
-    audio.addEventListener("timeupdate", () => {
-      seek.value = audio.currentTime;
-      timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
-    });
+  audio.addEventListener("timeupdate", () => {
+    seek.value = audio.currentTime;
+    timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+  });
 
-    seek.addEventListener("input", () => {
-      audio.currentTime = Number(seek.value);
-    });
+  seek.addEventListener("input", () => {
+    audio.currentTime = Number(seek.value);
+  });
 </script>
+</body>
+</html>
