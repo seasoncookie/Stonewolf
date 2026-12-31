@@ -1,17 +1,30 @@
 <style>
-@font-face { font-family: SegoeUI; src: url('https://github.com/microsoft/reactxp/blob/master/samples/TodoList/src/resources/fonts/SegoeUI-Regular.ttf'); } 
+<link rel="stylesheet" href="style.css">
+
+@font-face { font-family: SegoeUI; src: url('https://github.com/microsoft/reactxp/blob/master/samples/TodoList/src/resources/fonts/SegoeUI-Regular.ttf'); }
+
+
+
+@font-face {
+  font-family: 'ArialMT';
+  src: url('https://cdn.jsdelivr.net/gh/seasoncookie/Stonewolf@main/Images/Mildred/Arial%20Rounded%20MT%20Bold%20Regular.ttf') format('truetype'), url('https://cdn.jsdelivr.net/gh/seasoncookie/Stonewolf@main/Images/Mildred/Arial%20Rounded%20MT%20Bold%20Regular.woff') format('woff'), url('https://cdn.jsdelivr.net/gh/seasoncookie/Stonewolf@main/Images/Mildred/Arial%20Rounded%20MT%20Bold%20Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+input[type="range"] { flex: 1; accent-color: #797c83; cursor: pointer; }
+
+
+
+body, textarea, * {  scrollbar-face-color: #ff00ff; scrollbar-highlight-color: #ffffff; scrollbar-3dlight-color: #5c245c; scrollbar-shadow-color: #1c001c; scrollbar-darkshadow-color: #000000; scrollbar-arrow-color: #ff00f7; scrollbar-track-color: #240024;}
 
 * { box-sizing: border-box; }
 
-body {  font-family: Arial, Helvetica, sans-serif; }
+body {  font-family: Arial, Helvetica, sans-serif; margin: 0; overflow: hidden; }
 
 header { background-color: #666; text-align: center; font-size: 35px; color: white; }
-
-nav {  float: left;  width: 45%; height: auto;  background: #ccc;  padding: 20 20 20 clamp(2em, 5vw + 1em, 5vw) ; }
-
-nav ul {  list-style-type: none;  padding: 0;}
-
-article {  float: left;  padding: 20px;  width: 55%; background-color: #f1f1f1;  height: auto; }
 
 table { background-color: #C551C5;  }
 
@@ -23,9 +36,9 @@ th {  border: 3px solid #C551C5; background-color: #C551C5; }
 
 
   
-.nav-div { max-width: calc(18vw + 18vh); margin-left: auto;}
+.nav-div {  list-style-type: none;  padding: 0; float: left;  width: 45%; height: auto;  background: transparent;  padding: 20 20 20 clamp(2em, 5vw + 1em, 5vw) ;}
 
-.nav-article { max-width: calc(25vw + 22vh); margin-right: auto;}
+.nav-article { max-width: calc(40vw + 22vh); margin-right: auto; float: left;  padding: 20px;  width: 55%; background-color: transparent;  height: auto;}
   
   
 
@@ -40,40 +53,74 @@ footer { background-color: #777; padding: 10px; text-align: center; color: white
 
 p { font-family: "SegoeUI", sans-serif;  font-optical-sizing: auto; font-style: normal; color: white; word-wrap: break-word; font-size: calc(0.7vw + 0.7vh); }
 
-.avatar { content: url('https://static.wixstatic.com/media/d7e5d4_8866c694435449b0a1fe0fd40f8bd70e~mv2.png'); height: auto; width: 100%;}
-.avatar-div { width: 60%;}
-
-.profile { width:  calc(15vw + 15vh); height: auto; background-color: red; margin-left: auto;}
-.profile-info { width:  calc(15vw + 15vh); height: auto; background-color: red; margin-left: auto; background-color: black; display: flex;}
-.profile-text-info { width: 30%; background-color: pink;}
-.profile-info p { font-size: calc(0.7vw + 0.6vh)  }
+.avatar { content: url('https://static.wixstatic.com/media/d7e5d4_8866c694435449b0a1fe0fd40f8bd70e~mv2.png'); height: auto; width: 96%; border: 3px solid #5885df; margin-left:10;}
+.avatar-div { width: 54%;}
 
 
-.l-header-block { width:100%: height: 40px; background-color: #C551C5; font-size: calc(1.1vw + 1.1vh); padding: 3 10 1; font-weight: bold;}
-.header-block { width:100%: height: 40px; background-color: #C551C5; font-size: calc(0.85vw + 0.8vh); padding: 0 5 0; font-weight: 550; margin: -10 -10 5 -10}
 
-.block {width:  calc(15vw + 15vh); background-color: red; margin: calc(1.1vw + 1.1vh) 0 calc(1.1vw + 1.1vh) 0; padding: 10 10 1; font-size: calc(0.7vw + 0.7vh); margin-left: auto; }
-.block-1 {width:100%; background-color: rgba(0,0,0,0.5); margin: 20 0 20 0; padding: 10 10 1; border: 3px solid #C551C5;}
-.block-1 p { color: white; font-size: calc(0.7vw + 0.72vh); }
 
-.table-head {background: red; width: 32%; text-align: left;  grid-area: menu; padding: 2 5 7; margin: 2;}
-.table-text {width: 70%; background: rgba(0,0,0,0.5) ; margin: 0 2 2; padding: 2}
+
+
+
+.l-header-block { width:100%: height: 40px; background-color: #e853dc; font-size: calc(2.2vw + 1.1vh); padding: 4 10 3; font-weight: bold;}
+.header-block { width:100%: height: 50px; background-color: #e853dc; font-size: calc(1vw + 1vh); padding: 2 10 4; font-weight: 550; margin: -10 -10 5 -10; display:flex;}
+.header-text {font-size: calc(1vw + 1vh) !important; color: #000000 !important; font-weight: 550 !important; font-family: Verdana !important; margin: 1; !important;}
+.header-link {font-size: calc(0.9vw + 0.9vh) !important; color: #003bc5!important; font-weight: 300 !important; margin-left: auto !important;  margin-top: 2 !important; margin-bottom: 0 !important;}
+
+.block {width:  calc(23vw + 15vh); background-color: black; margin: calc(1.1vw + 1.1vh) 0 calc(1.1vw + 1.1vh) 0; padding: 10 10 1; margin-left: auto; border: 3px solid #e853dc;}
+.block p {font-size: calc(0.8vw + 0.8vh);}
+
+.block-1 {width:100%; background-color: rgba(0,0,0,0.5); margin: 20 0 20 0; padding: 10 10 1; border: 3px solid #e853dc;}
+.block-1 p { color: white; font-size: calc(0.8vw + 0.8vh); }
+
+.table-head {background: #C551C5; width: 32%; text-align: left;  grid-area: menu; padding: 9 7 7 9; margin: 2; font-size: calc(0.75vw + 0.75vh) !important; font-family: Verdana !important;}
+.table-text {width: 70%; background: rgba(0,0,0,0.5) ; margin: 0 2 2; padding: 9 7 7 9; font-size: calc(0.75vw + 0.75vh) !important;  font-family: Verdana !important;}
 
 .f-text {
-  background-color: transparent; height:100%; padding: 5px; margin-top: 0px; margin-left:3px; color: 1d1429; font-size: 0.3em;
+  background-color: transparent; height:100%; padding: 5px; margin-top: 0px; margin-left:3px; color: 1d1429; font-size: 0.8em;
 }
 
 .f-text:hover {
   background-color: c4c7ce; text-decoration: underline;
 }
 
+.g-text {
+  background-color: transparent; height:100%; padding: 5px; margin-top: 0px; margin-left:3px; color: f8fdfe; font-size: 0.4em; font-family: Verdana, sans-serif; 
+  margin: 0 -3 0 -3
+}
+
+.g-text:hover {
+  background-color: #944f4b; text-decoration: underline;
+}
+
+.h-text {
+  background-color: transparent; height:100%; padding: 5px; margin-top: 0px; margin-left:3px; color: ffc37f; font-size: 0.4em; font-family: Verdana, sans-serif; 
+  margin: 0 -3 0 -3
+}
+
+.h-text:hover {
+  background-color: #944f4b; text-decoration: underline;
+}
+
+
+.vr {
+    border-left: 2px solid #511500; margin: 5 6 0 5; height: 17px;
+ }
+
+
+.i-text {
+  background-color: transparent; height:100%; padding: 5px; font-family: 'ArialMT'; margin: 20 20 0 -8; font-size: 0.7em; ; color: ffc37f;
+}
+
+
+
 </style>
 
 
 
-<header>
+<div style="position: sticky; top:0;">
   <div style="width:100%; height: 33px; display: flex; border-top: 2px solid #b7dbff; border-bottom: 2px solid #213f82; border-radius: 14px 14px 0px 0px; background-image: linear-gradient(to bottom, #7fb9ef, #5babff, #3976c7, #1b49a7);"> 
-     <p style="color: ebf7ff ;text-shadow: 1px 1px black; text-align: left; padding-left: 20px; margin-top: 7px; font-size: 0.4em; "> www.myburrow.com/x923mild_red9x1212x - IM network</p>
+     <p style="color: ebf7ff ;text-shadow: 1px 1px black; text-align: left; padding-left: 20px; margin-top: 7px; font-size: 0.9em; "> www.myburrow.com/x923mild_red9x1212x - IM network</p>
      <div style="display: flex; margin-left: auto"> 
 <button type="button "onclick="exitFullscreen()" style="border: none; background: transparent; cursor: pointer;">
      <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/enhance-Buttons.png?raw=true" width="27" height="27" style="margin-top:2;">
@@ -95,7 +142,7 @@ p { font-family: "SegoeUI", sans-serif;  font-optical-sizing: auto; font-style: 
      <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-left.png?raw=true" width="34" height="34" style="margin-right:-3;margin-left:-6; margin-top:-2" 
 onmouseover="this.src='https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-left-sad.png?raw=true'" onmouseout="this.src='https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-left.png?raw=true'"> 
      </button>
-     <p style="color:#1d1429;font-size: 0.3em;"> Back </p>
+     <p style="color:#1d1429;font-size: 0.8em; margin: 9 0 0 0"> Back </p>
 <button type="button "onclick="history.forward()" style="border: none; background: transparent; cursor: pointer;">
      <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-right.png?raw=true" width="34" height="34" style="margin-left:3; margin-top:-2"
      onmouseover="this.src='https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/m-arrow-right-sat.png?raw=true'"
@@ -113,90 +160,222 @@ onmouseover="this.src='https://github.com/seasoncookie/Stonewolf/blob/main/Image
 <input type="text" placeholder="Hootle" style="height: 29px; width: 250px; margin-top:3px; margin-left:5px; border-radius:0; border: 1px solid #9e9ea9;">
   </div>
 
+
   <div style="width:100%; height: 25px; background-color: e1e4ec; border: 1px solid #9e9ea9; display: flex;">
-     <p class="f-text" href="https://seasoncookie.wixsite.com/a-tales-hollow"> 
+<button type="button "onclick="window.location.reload();" style="border: none; background: transparent; cursor: pointer;">
+     <p class="f-text" style="font-size: 0.9em; margin: 0 -4 0 -4" href="https://seasoncookie.wixsite.com/a-tales-hollow"> 
      <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/house_button.png?raw=true" width="18" height="18" style="margin:-4 2 -4 -4;"> 
      Home Page</p>
-     <p class="f-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/all-characters"> All Characters</p>
-     <p class="f-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/biliotecha"> The Library (bookplace)</p>
-     <p class="f-text" href="https://seasoncookie.wixsite.com/a-tales-hollow/the-creator"> Loser's site</p>
+</button>
+<button type="button "onclick="window.location.href='https://seasoncookie.wixsite.com/a-tales-hollow/all-characters';" style="border: none; background: transparent; cursor: pointer;">
+     <p class="f-text" style="font-size: 0.9em; margin: 0 -4 0 -4;"> All Characters</p>
+</button>
+<button type="button "onclick="window.location.href='https://seasoncookie.wixsite.com/a-tales-hollow/biliotecha';" style="border: none; background: transparent; cursor: pointer;">
+     <p class="f-text" style="font-size: 0.9em; margin: 0 -4 0 -4;"> The Library (bookplace)</p>
+</button>
+<button type="button "onclick="window.location.href='https://seasoncookie.wixsite.com/a-tales-hollow/the-creator';" style="border: none; background: transparent; cursor: pointer;">
+     <p class="f-text" style="font-size: 0.9em; margin: 0 -4 0 -4"> Loser's site</p>
+</button>
   </div>
-  <h2>myburrow.x923mild_red9x1212x
-</h2>
+</div>
+
+
+
+
+<div style="height: 80%; overflow-y: auto; overflow-x: hidden; background-image: url('https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/magenta_skulls_background.png?raw=true'); background-size: 150px auto; ">
+<header>
+<div style="display:flex; background-color:#8e1f2f;"> 
+<img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/myburrowlogo.png?raw=true" width="auto" height="90" style="margin-top:20; margin-bottom:20; margin-left:15;"> 
+  <div style="margin-left: auto;">
+  <div style="display: flex;">
+    <p style="font-size: 0.35em; font-family: Verdana, sans-serif; margin: 14 7 0 0;"> Search MyBurrow</p> 
+    <input type="text" style="height: 22px; width: 240px; margin-top:10px; margin-right:10px; border-radius:0; margin-left: auto;"> 
+    <button style="height:22px; width:30px; font-family: Verdana, sans-serif; border: 2px inset black; border-radius: 2px; margin: 10 27 0 3; font-size: 0.28em;"> Go 
+    </button>
+    <p style="font-size: 0.4em; font-family: Verdana, sans-serif; font-weight: bold; color: white;">Help</p> 
+    <div style="border-left: 2px solid white; margin: 14 12 0 7; height: 17px;"></div> 
+    <p style="font-size: 0.4em; font-family: Verdana, sans-serif; font-weight: bold; color: white; margin-right: 15;">LogOut</p>
+  </div>
+  <div style="display:flex; ">
+    <p class="i-text"> Viewing...  &nbsp; x923mild_red9x1212x's Burrow </p>
+  </div>
+  </div>
+</div>
+<div style="display:flex; background-color:#af5955; justify-content: center; "> 
+     <p class="g-text"> Home</p>
+     <div class="vr"></div>
+     <p class="g-text"> Browse</p>
+     <div class="vr"></div>
+     <p class="g-text"> Search</p>
+     <div class="vr"></div>
+     <p class="g-text"> Invite</p>
+     <div class="vr"></div>
+     <p class="g-text"> Film</p>
+     <div class="vr"></div>
+     <p class="h-text"> Mail</p>
+     <div class="vr"></div>
+     <p class="h-text"> Blog</p>
+     <div class="vr"></div>
+     <p class="h-text"> Film</p>
+     <div class="vr"></div>
+     <p class="h-text"> Poetry</p>
+     <div class="vr"></div>
+     <p class="h-text"> Groups</p>
+     <div class="vr"></div>
+     <p class="h-text"> Events</p>
+     <div class="vr"></div>
+     <p class="h-text"> Videos</p>
+     <div class="vr"></div>
+     <p class="h-text"> Music</p>
+</div>
 </header>
 
 
-<nav>
+<!-- BELOW THIS IS THE REST OF THE SITE!! -->
+
+
+<div style="display: flex; width: 100%;">
 <div class="nav-div">
-<div class="profile">
-<div class="l-header-block"> x923mild_red9x1212x </div>
-<div class="profile-info">
-<div class="avatar-div"> <img class="avatar" > <p> View My: Pics </p> </div>
-<div class="profile-text-info" style="width:39%;"> <p> Sign Up: 5/09/1194</p>  <p>Last Login: 7/22/1199</p>  <p>Location: Stonewolf, Montana</p> <p>Mood: Fucking  overwelmed</p> <p style="" id="m-profile-views">Profile Views -</p> </div> 
-</div>
+  <div style="width:  calc(23vw + 15vh); height: auto; background-color: black; margin-left: auto;">
+     <div class="l-header-block"> x923mild_red9x1212x </div>
+        <div style="width:  calc(23vw + 15vh); height: auto; background-color: red; margin-left: auto; background-color: black; display: flex;">
+        <div class="avatar-div"> <img class="avatar" style="border" > 
+     </div>
+     <div style="background-color: black; width:47%; padding-left:8;"> 
+        <p style="font-size:  calc(0.75vw + 0.75vh); margin-top: 12; margin-bottom: 0;"> "Mood: Fucking  overwelmed" <br><br> Genderfluid <br> 17 years old <br> Stonewolf, Montana United Nations <br><br> <img src="https://github.com/seasoncookie/Stonewolf/blob/main/Images/Mildred/online_button-sad.png?raw=true" width="auto" height="40" style="margin: 0 0 -13 0" > Offline  <br> <br> Sign Up: <br> 5/09/1192 <br><br> Last Login: <br> 7/22/1199 <br></p>  
+     </div> 
+  </div>
+
+  <div style="display:flex; margin-left: 33; margin-top: -11; font-size:  2em;"> 
+     <p style="font-family: Verdana, sans-serif;"> View My: </p> 
+     <p style="color:#5885df; font-family: Verdana, sans-serif;"> &nbsp;Pics |&ensp;</p> 
+    
+     <p style="font-family: Verdana, sans-serif; color: #5885df;" > Videos </p>  
+     <p style="margin-left: auto; font-family: Verdana, sans-serif; margin-right: 35" id="m-profile-views">Profile Views -</p> </div>
 </div>
 
 
-<div class="block"> <p>"I'm a cold-hearted birch, don't mess with me or u'll get pwned"</p> </div>
+
+<div class="block" style="margin-top: 10;"> 
+<div class="header-block"> About Me </div>
+<p>"Ima cold-hearted birch, mess with me n u'll get pwned..."</p> 
+</div>
+
 
 <div class="block" > 
-<div class="header-block"> Contact x923mild_red9x1212x </div>
+<div class="header-block"> My Contacts </div>
 <div style="font-size: calc(.9vw + .9vh); Display:flex;"> 
 <div style="width:50%;"><p>WOOF ME <br> ADD ME <br> INSTANT MSG <br> ADD GROUP </p> </div>
 <div style="width:50%;"><p> FORWARD <br> ADD AS FAV <br> BURY ME <br> PAT ME</p> </div></div></div>
 
-<div class="block"><p>MyBurrow URL:
-  http://www.myburrow.com/x923mild_red9x1212x</p></div>
+<div class="block">
+<div class="header-block">
+<p class="header-text"> Who I'd Like to meet </p>
+</div>
+<p>Anyone who can handle my energy</p>
+</div>
+
+
+<!-- MUSIC PLAYER -->
+
+<div class="block">
+  <div class="header-block">
+    <p class="header-text"> My Music </p>
+    <p class="header-link"> (View all music) </p>
+</div>
+  <div style="margin-bottom:5;">
+ 
+<div style="width: 100%; padding: 12px; border-radius: 5px; background: white; border: 1px solid black;">
+  <audio id="audio" src="https://github.com/seasoncookie/Stonewolf/raw/refs/heads/main/Images/Mildred/2026-12-30%2017-06-16.mp3" preload="metadata"></audio>
+
+  <div style="display: flex; align-items: center; gap: 12px;">
+    <button id="playBtn" type="button" style="border-radius: 5px; padding: 5px 19px 7px 21px; font-weight: 600; cursor: pointer; background: linear-gradient(0deg, #d2d7e3, #e2e9ee); color: black; border: 1px solid black; font-size: 33px;">▶</button>
+    <div id="title">
+      <p style="font-family: verdana; font-weight: bold; margin: -24px 0 0 9px; font-size: 19px; color:black;">F the world</p>
+      <p style="font-family: verdana; margin: 0 0 0 9px; color:black;">Dorian Electra</p>
+    </div>
+  </div>
+
+  <div style="display: flex;">
+    <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek" style="margin: 6px 5px -15px -3px;" />
+    <span id="time" style="font-variant-numeric: tabular-nums; font-size: 0.875rem; color: black; font-family: verdana; margin-top: 19px; margin-left: 5px;">0:00 / 0:00</span>
+    <a href="https://www.youtube.com/watch?v=aLnVLo6uxqo&list=RDaLnVLo6uxqo&start_radio=1" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; border-radius: 5px; width: 30px; height: 30px; font-weight: 600; cursor: pointer; background: linear-gradient(0deg, #d2d7e3, #e2e9ee); color: black; border: 1px solid black; font-size: 33px; margin-left: 10px; margin-right: 5px; margin-top: 8px; text-decoration: none;">+</a>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="block">
+<p style="margin-top: 5;"> MyBurrow URL: http://www.myburrow.com/x923mild_red9x1212x</p>
+</div>
 
 <div class="block"> 
-<p>Groups: 𝔘𝔫𝔎𝔦𝔫𝔡𝔫𝔢𝔰𝔰 </p>
+<p style="margin-top: 5;">Groups: 𝔘𝔫𝔎𝔦𝔫𝔡𝔫𝔢𝔰𝔰 </p>
 <p>Buddies: 9</p>
-<p>Favorites: 35</p></div>
+<p>Favorites: 35</p>
+</div>
   
 <div class="block"> 
-<div class="header-block"> x923mild_red9x1212x's  Bulletin Space </div>
+<div class="header-block"> 
+<p class="header-text"> My  Bulletin Space </p>
+</div>
 <br><br>
 <p>This space is empty...</p> 
 <br><br>
 </div>
 </div>
-</nav>
+
   
 
 
 
-
-
-
-<article> 
 <div class="nav-article">
-  
+
+<div class="block-1"> 
+  <div class="header-block"> 
+  <p class="header-text"> My Top 8 </p> 
+  <p class="header-link "> (View all 9 buddies) </p> 
+  </div>
+  <p>
+  they have 9 buddies.</p> 
+  <br>
+  <div style="">
+  <div> hi </div>
+  </div>
+  <p>This space is empty...</p> 
+  <br>
+</div>
+
 <div class="block-1">
   <p> x923mild_red9x1212x's Latest Blog Entry </p> <p> [View All Blog Entries] </p>
 </div>
   
-<div class="block-1" style="margin: 0;">
- <div class="header-block" style="">x923mild_red9x1212x's  Blurbs</div>
- <p>About Me: <br>
-the names Mildred, I'm a cold hearted, "emotional" and depressed badass bitceh. Don't come crying to me when I hurt your feelings because I'll only hurt them more.
-I got magenta hair, NOT PINK oPeN YoUr EyEs LoSeRZ, red eyes that PIERCE the souls of my enemies.
-A amAaAzing boyfriendd! LYTTEAB 3 Xeven.
-and Music... is my life... I'm in a Sick band called Unkindness, if your anyone worth anything you'd know that. I also had my ears pieced, 3 times ( yeah im that cool ). if you mess with any of my friends, ( except Mio ) I'll make you wish you were never born.
-I love Chillaxing and making out with my awsame boyfriend Xeven, if our love disgusts you, I'll smother you in your sleep.</p>
-</div>
-    
-<div class="block-1">
-<div class="header-block" style="">Who I'd Like to meet:</div>
-<p>Anyone who can handle my energy</p>
-</div>
 
-<div class="block-1" style=" padding: 10 4 1">
-<div class="header-block" style="grid-area: header; margin: -10 -4 5 -4"> x923mild_red9x1212x's  Interests</div>
+<div class="block-1" style="margin: 0;">
+   <div class="header-block">
+   <p class="header-text"> My  Blurbs </p>
+   <p class="header-link"> (View all blurbs) </p> 
+   </div>
+   <p>About Me: <br> the names Mildred, I'm a cold hearted, "emotional" and depressed badass bitceh. 
+   Don't come crying to me when I hurt your feelings because I'll only hurt them more.
+   I got magenta hair, NOT PINK oPeN YoUr EyEs LoSeRZ, red eyes that PIERCE the souls of my enemies.
+   A amAaAzing boyfriendd! LYTTEAB 3 Xeven.
+   and Music... is my life... I'm in a Sick band called Unkindness, if your anyone worth anything you'd know that. 
+   I also had my ears pieced, 3 times ( yeah im that cool ). if you mess with any of my friends, ( except Mio ) I'll make you wish you were never born.
+   I love Chillaxing and making out with my awsame boyfriend Xeven, if our love disgusts you, I'll smother you in your sleep.</p>
+</div> 
+    
+
+<div class="block-1" style=" padding: 10 5 5 5">
+<div class="header-block" style="grid-area: header; margin: -11 -5 5 -5"> 
+<p class="header-text"> My  Interests </p>
+</div>
 <div style="display: flex;"> <p class="table-head"> Full Name </p> <p class="table-text"> Mildred Mayflower Svoboda </p></div>
 <div style="display: flex;"> <p class="table-head"> Nickname(s) </p> <p class="table-text"> the destoryer, mild </p></div>
 <div style="display: flex;"> <p class="table-head"> Gender </p> <p class="table-text"> All ( you can't missgender me loser ) </p></div>
 <div style="display: flex;"> <p class="table-head"> Sexuality </p> <p class="table-text"> I like everyone, except you. </p></div>
 <div style="display: flex;"> <p class="table-head"> Age </p> <p class="table-text"> 17 years old </p></div>
+<div style="display: flex;"> <p class="table-head"> Height </p> <p class="table-text"> 4,11 </p></div>
 <div style="display: flex;"> <p class="table-head"> Birthday </p> <p class="table-text"> 0/00/1182 </p></div>
 <div style="display: flex;"> <p class="table-head"> Star Sign </p> <p class="table-text"> Something UnEarthly </p></div>
 <div style="display: flex;"> <p class="table-head"> Species </p> <p class="table-text"> Black Cat Mix </p></div>
@@ -207,24 +386,50 @@ I love Chillaxing and making out with my awsame boyfriend Xeven, if our love dis
 <div style="display: flex;"> <p class="table-head"> Hobbies </p> <p class="table-text"> Candle making </p></div>
 </div>
 
- <div class="block-1"> 
-<div class="header-block"> x923mild_red9x1212x's  Buddy Space </div>
-<p>
-they have 9 buddies.</p> 
-<br>
-<div style="">
- <div> hi </div>
-</div>
-<p>This space is empty...</p> 
-<br>
-</div>
 
 
 </div> 
-</article>
+</div>
 
 
 <footer>
   <p>Footer</p>
 </footer>
+</div>
 
+
+<script>
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("playBtn");
+    const seek = document.getElementById("seek");
+    const timeEl = document.getElementById("time");
+
+    const fmt = (sec) => {
+      if (!Number.isFinite(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    };
+
+    playBtn.addEventListener("click", () => {
+      if (audio.paused) audio.play();
+      else audio.pause();
+    });
+
+    audio.addEventListener("play", () => (playBtn.textContent = "⏸"));
+    audio.addEventListener("pause", () => (playBtn.textContent = "▶"));
+
+    audio.addEventListener("loadedmetadata", () => {
+      seek.max = audio.duration || 0;
+      timeEl.textContent = `0:00 / ${fmt(audio.duration)}`;
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      seek.value = audio.currentTime;
+      timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+    });
+
+    seek.addEventListener("input", () => {
+      audio.currentTime = Number(seek.value);
+    });
+</script>
